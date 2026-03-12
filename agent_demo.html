@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MissedCall AI — Never Lose Another Lead</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --card: #111111;
+    --border: #1e1e1e;
+    --green: #00e676;
+    --green-dim: #00e67622;
+    --white: #f0f0f0;
+    --grey: #555;
+    --light: #888;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* GRID BG */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,230,118,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,230,118,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  header {
+    padding: 32px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo {
+    width: 36px; height: 36px;
+    background: var(--green);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+
+  .logo-text {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    letter-spacing: -0.5px;
+  }
+
+  .logo-text span { color: var(--green); }
+
+  /* HERO */
+  .hero {
+    padding: 80px 0 60px;
+    text-align: center;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--green-dim);
+    border: 1px solid rgba(0,230,118,0.2);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    color: var(--green);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 7vw, 72px);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--green);
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: var(--light);
+    max-width: 520px;
+    margin: 0 auto 48px;
+    line-height: 1.6;
+    font-weight: 300;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* STATS */
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    margin-bottom: 80px;
+    animation: fadeUp 0.6s 0.3s ease both;
+    flex-wrap: wrap;
+  }
+
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--green);
+    line-height: 1;
+  }
+  .stat-label { font-size: 13px; color: var(--grey); margin-top: 4px; }
+
+  /* DEMO SECTION */
+  .demo-section {
+    margin-bottom: 80px;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+
+  .section-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--green);
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+
+  .section-sub {
+    color: var(--light);
+    font-size: 15px;
+    margin-bottom: 32px;
+  }
+
+  /* NICHE SELECTOR */
+  .niche-selector {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+
+  .niche-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--light);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .niche-btn.active {
+    border-color: var(--green);
+    color: var(--green);
+    background: var(--green-dim);
+  }
+
+  .niche-btn:hover { border-color: var(--grey); color: var(--white); }
+
+  /* DEMO PHONE */
+  .demo-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  @media (max-width: 640px) {
+    .demo-container { grid-template-columns: 1fr; }
+  }
+
+  .phone-frame {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .phone-header {
+    background: #1a1a1a;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .phone-avatar {
+    width: 36px; height: 36px;
+    background: var(--green);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .phone-name { font-size: 14px; font-weight: 500; }
+  .phone-status { font-size: 12px; color: var(--green); }
+
+  .chat-body {
+    padding: 20px;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .msg {
+    max-width: 82%;
+    padding: 10px 14px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.5;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.3s ease;
+  }
+
+  .msg.show { opacity: 1; transform: translateY(0); }
+
+  .msg.bot {
+    background: #1e2e22;
+    border: 1px solid rgba(0,230,118,0.15);
+    color: var(--white);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+  }
+
+  .msg.user {
+    background: #1a1a2e;
+    border: 1px solid rgba(100,100,255,0.15);
+    color: var(--white);
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+  }
+
+  .msg-time { font-size: 11px; color: var(--grey); margin-top: 4px; }
+
+  .typing {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 14px;
+    background: #1e2e22;
+    border: 1px solid rgba(0,230,118,0.15);
+    border-radius: 16px;
+    border-bottom-left-radius: 4px;
+    width: fit-content;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .typing.show { opacity: 1; }
+  .typing span {
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: bounce 1.2s infinite;
+  }
+  .typing span:nth-child(2) { animation-delay: 0.2s; }
+  .typing span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-6px); }
+  }
+
+  /* CONTROLS */
+  .demo-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .control-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+  }
+
+  .control-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+
+  .trigger-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--green);
+    color: var(--black);
+    border: none;
+    border-radius: 10px;
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: -0.3px;
+  }
+
+  .trigger-btn:hover { background: #00ff88; transform: translateY(-1px); }
+  .trigger-btn:active { transform: translateY(0); }
+  .trigger-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+  .event-log {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .event {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--grey);
+    opacity: 0;
+    transition: all 0.4s ease;
+    transform: translateX(-8px);
+  }
+
+  .event.show { opacity: 1; transform: translateX(0); color: var(--light); }
+  .event.done { color: var(--green); }
+
+  .event-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+    flex-shrink: 0;
+    transition: background 0.3s;
+  }
+
+  .event.done .event-dot { background: var(--green); }
+
+  .reset-btn {
+    width: 100%;
+    padding: 10px;
+    background: transparent;
+    color: var(--grey);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 8px;
+  }
+
+  .reset-btn:hover { border-color: var(--grey); color: var(--white); }
+
+  /* HOW IT WORKS */
+  .how-section {
+    padding: 60px 0;
+    border-top: 1px solid var(--border);
+    margin-bottom: 60px;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 40px;
+  }
+
+  @media (max-width: 640px) {
+    .steps { grid-template-columns: 1fr 1fr; gap: 12px; }
+  }
+
+  .step {
+    background: var(--card);
+    padding: 24px 20px;
+    border: 1px solid var(--border);
+    position: relative;
+    transition: border-color 0.2s;
+  }
+
+  .step:first-child { border-radius: 16px 0 0 16px; }
+  .step:last-child { border-radius: 0 16px 16px 0; }
+  .step:hover { border-color: var(--green); }
+
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    color: var(--green);
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .step-icon { font-size: 28px; margin-bottom: 12px; }
+  .step-title { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .step-desc { font-size: 13px; color: var(--light); line-height: 1.5; }
+
+  /* PRICING */
+  .pricing-section {
+    padding: 60px 0;
+    border-top: 1px solid var(--border);
+    margin-bottom: 60px;
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  @media (max-width: 640px) {
+    .pricing-grid { grid-template-columns: 1fr; }
+  }
+
+  .price-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    transition: border-color 0.2s;
+  }
+
+  .price-card:hover { border-color: var(--green); }
+  .price-card.featured { border-color: rgba(0,230,118,0.4); background: #0d1a10; }
+
+  .price-niche {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--green);
+    margin-bottom: 8px;
+  }
+
+  .price-title { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 20px; }
+
+  .price-amount {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+
+  .price-currency { font-size: 20px; color: var(--light); }
+  .price-num { font-family: 'Syne', sans-serif; font-size: 48px; font-weight: 800; line-height: 1; }
+  .price-period { color: var(--light); font-size: 14px; }
+  .price-setup { font-size: 13px; color: var(--grey); margin-bottom: 24px; }
+
+  .price-features { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .price-features li {
+    font-size: 14px;
+    color: var(--light);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .price-features li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+
+  /* CTA */
+  .cta-section {
+    text-align: center;
+    padding: 80px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .cta-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+
+  .cta-sub { color: var(--light); margin-bottom: 32px; font-size: 16px; }
+
+  .cta-btn {
+    display: inline-block;
+    padding: 18px 48px;
+    background: var(--green);
+    color: var(--black);
+    border-radius: 12px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: none;
+    transition: all 0.2s;
+    letter-spacing: -0.3px;
+  }
+
+  .cta-btn:hover { background: #00ff88; transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,230,118,0.3); }
+
+  .cta-note { margin-top: 16px; font-size: 13px; color: var(--grey); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">📞</div>
+    <div class="logo-text">Missed<span>Call</span>AI</div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="badge">Live AI Agent Demo</div>
+    <h1>Every missed call is<br><em>a job you didn't book</em></h1>
+    <p class="hero-sub">Your AI agent texts back within seconds, qualifies the lead, and books the appointment. While you're on a job.</p>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">8s</div>
+        <div class="stat-label">Average response time</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Always on</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">£0</div>
+        <div class="stat-label">Setup fee (trial)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3min</div>
+        <div class="stat-label">To go live</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO -->
+  <section class="demo-section">
+    <div class="section-label">Interactive Demo</div>
+    <div class="section-title">See it in action</div>
+    <p class="section-sub">Pick your trade and hit the button — watch what your customers experience when they call and you're busy.</p>
+
+    <div class="niche-selector">
+      <button class="niche-btn active" onclick="setNiche('locksmith', this)">🔑 Locksmith</button>
+      <button class="niche-btn" onclick="setNiche('hvac', this)">❄️ HVAC / AC Repair</button>
+      <button class="niche-btn" onclick="setNiche('plumber', this)">🔧 Plumber</button>
+      <button class="niche-btn" onclick="setNiche('electrician', this)">⚡ Electrician</button>
+    </div>
+
+    <div class="demo-container">
+      <div class="phone-frame">
+        <div class="phone-header">
+          <div class="phone-avatar" id="bizAvatar">🔑</div>
+          <div>
+            <div class="phone-name" id="bizName">City Locksmith London</div>
+            <div class="phone-status">● AI Agent Active</div>
+          </div>
+        </div>
+        <div class="chat-body" id="chatBody">
+          <div style="text-align:center; color: var(--grey); font-size: 13px; margin: auto;">
+            Hit "Simulate Missed Call" to start the demo
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-controls">
+        <div class="control-card">
+          <div class="control-title">Trigger</div>
+          <button class="trigger-btn" id="triggerBtn" onclick="startDemo()">
+            📵 Simulate Missed Call
+          </button>
+          <button class="reset-btn" onclick="resetDemo()">↺ Reset demo</button>
+        </div>
+
+        <div class="control-card">
+          <div class="control-title">What's happening behind the scenes</div>
+          <div class="event-log" id="eventLog">
+            <div class="event" id="e1"><div class="event-dot"></div>Twilio detects missed call</div>
+            <div class="event" id="e2"><div class="event-dot"></div>Webhook fires to n8n</div>
+            <div class="event" id="e3"><div class="event-dot"></div>SMS/WhatsApp sent to caller</div>
+            <div class="event" id="e4"><div class="event-dot"></div>Claude AI processes reply</div>
+            <div class="event" id="e5"><div class="event-dot"></div>Booking created in Cal.com</div>
+            <div class="event" id="e6"><div class="event-dot"></div>Owner notified 🔔</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section">
+    <div class="section-label">How it works</div>
+    <div class="section-title">Set up once. Works forever.</div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">Step 01</div>
+        <div class="step-icon">📞</div>
+        <div class="step-title">Call missed</div>
+        <div class="step-desc">Customer calls while you're on a job. No answer.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 02</div>
+        <div class="step-icon">💬</div>
+        <div class="step-title">AI texts back</div>
+        <div class="step-desc">Within 8 seconds, your AI agent messages them on WhatsApp.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 03</div>
+        <div class="step-icon">🤖</div>
+        <div class="step-title">Lead qualified</div>
+        <div class="step-desc">AI finds out what they need, where they are, when they're free.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">Step 04</div>
+        <div class="step-icon">📅</div>
+        <div class="step-title">Job booked</div>
+        <div class="step-desc">Appointment created. You get a notification. Customer gets a confirmation.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="pricing-section">
+    <div class="section-label">Pricing</div>
+    <div class="section-title">Simple. No surprises.</div>
+
+    <div class="pricing-grid">
+      <div class="price-card featured">
+        <div class="price-niche">🔑 Locksmiths · UK</div>
+        <div class="price-title">Never Miss a Lockout</div>
+        <div class="price-amount">
+          <div class="price-currency">£</div>
+          <div class="price-num">79</div>
+          <div class="price-period">/month</div>
+        </div>
+        <div class="price-setup">+ £49 one-time setup</div>
+        <ul class="price-features">
+          <li>24/7 missed call response</li>
+          <li>WhatsApp & SMS coverage</li>
+          <li>Automatic job booking</li>
+          <li>Owner notifications</li>
+          <li>7-day free trial</li>
+        </ul>
+      </div>
+
+      <div class="price-card">
+        <div class="price-niche">❄️ HVAC & AC Repair · US</div>
+        <div class="price-title">Catch Every Service Call</div>
+        <div class="price-amount">
+          <div class="price-currency">$</div>
+          <div class="price-num">199</div>
+          <div class="price-period">/month</div>
+        </div>
+        <div class="price-setup">+ $99 one-time setup</div>
+        <ul class="price-features">
+          <li>24/7 missed call response</li>
+          <li>WhatsApp & SMS coverage</li>
+          <li>Automatic job booking</li>
+          <li>Owner notifications</li>
+          <li>7-day free trial</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-title">Ready to stop<br>losing jobs?</div>
+    <p class="cta-sub">Start your free 7-day trial. No setup fee. Cancel anytime.</p>
+    <a href="https://wa.me/?text=Hi, I'd like to start my free trial of MissedCall AI" class="cta-btn">Start Free Trial →</a>
+    <div class="cta-note">Takes 3 minutes to go live · No contract · No credit card</div>
+  </section>
+
+</div>
+
+<script>
+  const niches = {
+    locksmith: {
+      avatar: '🔑',
+      name: 'City Locksmith London',
+      messages: [
+        { role: 'bot', text: "Hi! Sorry we missed your call — we're probably on a job right now. What do you need help with? 🔑", delay: 1000 },
+        { role: 'user', text: "Yeah I'm locked out of my house on Baker Street", delay: 3000 },
+        { role: 'bot', text: "Oh no! We can get someone out to you quickly. What's the address?", delay: 5000 },
+        { role: 'user', text: "42 Baker Street, London", delay: 7500 },
+        { role: 'bot', text: "Perfect. We can have someone there within 45 minutes. Does that work for you?", delay: 9500 },
+        { role: 'user', text: "Yes please!", delay: 12000 },
+        { role: 'bot', text: "✅ Booked! A locksmith is heading to 42 Baker Street. You'll get a call in the next few minutes to confirm. Job sorted! 🔑", delay: 14000 },
+      ]
+    },
+    hvac: {
+      avatar: '❄️',
+      name: 'Red Star AC Houston',
+      messages: [
+        { role: 'bot', text: "Hey! Sorry we missed you — the team is out on jobs. AC emergency? We've got you covered 🌡️ What's going on?", delay: 1000 },
+        { role: 'user', text: "My AC just stopped working and it's 100 degrees in here", delay: 3000 },
+        { role: 'bot', text: "That's not good in Houston heat! Let's get someone out ASAP. What's your address?", delay: 5000 },
+        { role: 'user', text: "5502 Westheimer Rd, Houston", delay: 7500 },
+        { role: 'bot', text: "Got it. We have a tech available this afternoon around 3pm. Does that work?", delay: 9500 },
+        { role: 'user', text: "Perfect yes!", delay: 12000 },
+        { role: 'bot', text: "✅ Booked for 3pm today at 5502 Westheimer Rd. You'll get a confirmation call shortly. Stay cool! ❄️", delay: 14000 },
+      ]
+    },
+    plumber: {
+      avatar: '🔧',
+      name: 'FastFlow Plumbing',
+      messages: [
+        { role: 'bot', text: "Hi! Sorry we missed your call — what's the plumbing emergency? We'll get back to you straight away 🔧", delay: 1000 },
+        { role: 'user', text: "I have a burst pipe under my sink, water everywhere", delay: 3000 },
+        { role: 'bot', text: "Turn off your stopcock now if you can — it's usually under the sink or by the front door. What's your address?", delay: 5000 },
+        { role: 'user', text: "15 Oval Road, Camden, NW1", delay: 7500 },
+        { role: 'bot', text: "We can have someone with you within the hour. Is that okay?", delay: 9500 },
+        { role: 'user', text: "Yes please hurry!", delay: 12000 },
+        { role: 'bot', text: "✅ Emergency plumber dispatched to 15 Oval Road, Camden. ETA 45 mins. You'll get a call to confirm. Hang tight! 🔧", delay: 14000 },
+      ]
+    },
+    electrician: {
+      avatar: '⚡',
+      name: 'Spark Electrical',
+      messages: [
+        { role: 'bot', text: "Hi! Sorry we missed your call. Electrical issue? Tell us what's happening and we'll get someone to you ⚡", delay: 1000 },
+        { role: 'user', text: "My whole upstairs has no power, tripped breaker won't reset", delay: 3000 },
+        { role: 'bot', text: "That could be a fault on the circuit. We'll need to send an electrician to take a look. What's your address?", delay: 5000 },
+        { role: 'user', text: "88 Thornton Ave, Brixton, SW2", delay: 7500 },
+        { role: 'bot', text: "We have availability tomorrow morning from 9am, or this evening after 5pm. Which works better?", delay: 9500 },
+        { role: 'user', text: "This evening please", delay: 12000 },
+        { role: 'bot', text: "✅ Booked for this evening after 5pm at 88 Thornton Ave, Brixton. Confirmation call on the way. Stay safe! ⚡", delay: 14000 },
+      ]
+    }
+  };
+
+  let currentNiche = 'locksmith';
+  let demoRunning = false;
+  let timeouts = [];
+
+  function setNiche(niche, btn) {
+    currentNiche = niche;
+    document.querySelectorAll('.niche-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('bizAvatar').textContent = niches[niche].avatar;
+    document.getElementById('bizName').textContent = niches[niche].name;
+    resetDemo();
+  }
+
+  function startDemo() {
+    if (demoRunning) return;
+    demoRunning = true;
+    document.getElementById('triggerBtn').disabled = true;
+
+    const chatBody = document.getElementById('chatBody');
+    chatBody.innerHTML = '';
+
+    const msgs = niches[currentNiche].messages;
+    const eventIds = ['e1','e2','e3','e4','e5','e6'];
+    const eventDelays = [500, 900, 1200, 6000, 14500, 15000];
+
+    // Trigger events
+    eventDelays.forEach((delay, i) => {
+      const t = setTimeout(() => {
+        const el = document.getElementById(eventIds[i]);
+        el.classList.add('show', 'done');
+      }, delay);
+      timeouts.push(t);
+    });
+
+    // Show messages
+    msgs.forEach((msg, i) => {
+      // Show typing before bot messages
+      if (msg.role === 'bot' && i > 0) {
+        const t1 = setTimeout(() => {
+          const typing = document.createElement('div');
+          typing.className = 'typing';
+          typing.id = 'typing-' + i;
+          typing.innerHTML = '<span></span><span></span><span></span>';
+          chatBody.appendChild(typing);
+          setTimeout(() => typing.classList.add('show'), 10);
+          chatBody.scrollTop = chatBody.scrollHeight;
+        }, msg.delay - 1200);
+        timeouts.push(t1);
+      }
+
+      const t2 = setTimeout(() => {
+        const typing = document.getElementById('typing-' + i);
+        if (typing) typing.remove();
+
+        const div = document.createElement('div');
+        div.className = `msg ${msg.role}`;
+        div.innerHTML = msg.text + `<div class="msg-time">${new Date().toLocaleTimeString('en-GB', {hour:'2-digit',minute:'2-digit'})}</div>`;
+        chatBody.appendChild(div);
+        setTimeout(() => div.classList.add('show'), 10);
+        chatBody.scrollTop = chatBody.scrollHeight;
+      }, msg.delay);
+      timeouts.push(t2);
+    });
+  }
+
+  function resetDemo() {
+    timeouts.forEach(t => clearTimeout(t));
+    timeouts = [];
+    demoRunning = false;
+    document.getElementById('triggerBtn').disabled = false;
+    document.getElementById('chatBody').innerHTML = '<div style="text-align:center; color: var(--grey); font-size: 13px; margin: auto;">Hit "Simulate Missed Call" to start the demo</div>';
+    ['e1','e2','e3','e4','e5','e6'].forEach(id => {
+      const el = document.getElementById(id);
+      el.classList.remove('show', 'done');
+    });
+  }
+</script>
+</body>
+</html>
